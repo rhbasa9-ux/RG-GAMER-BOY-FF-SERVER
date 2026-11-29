@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-<header class="topbar"><a class="brand" href="./" aria-label="RG GAMER BOY FF home"><img class="brand-logo" src="https://i.supaimg.com/cc740f2b-876c-4dd7-bbf2-16d636413b82/85320e1a-9a75-4178-90bb-a7f01267a661.png" alt="RG logo"><span>RG GAMER BOY FF</span></a><span class="secure connection-readouts" aria-label="Connection status"><span class="ping-readout"><span id="countryFlag" class="country-flag-readout" aria-label="Selected country">🌐</span><span id="countryName" style="font-size:12px;font-weight:600;margin-left:5px;white-space:nowrap;"></span><span id="regionPing" aria-live="polite">Checking…</span></span><span class="speed-readout"><span class="dot" id="pingDot" data-state="ok" aria-hidden="true"></span><span id="countrySpeed" aria-live="polite">Checking…</span></span></span></header>
+<header class="topbar"><a class="brand" href="./" aria-label="RG GAMER BOY FF home"><img class="brand-logo" src="https://i.supaimg.com/cc740f2b-876c-4dd7-bbf2-16d636413b82/85320e1a-9a75-4178-90bb-a7f01267a661.png" alt="RG logo"><span>RG GAMER BOY FF</span></a><div class="rg-hub-status-stack"><span class="secure connection-readouts" aria-label="Connection status"><span class="ping-readout"><span id="countryFlag" class="country-flag-readout" aria-label="Selected country">🌐</span><span id="countryName" style="font-size:12px;font-weight:600;margin-left:5px;white-space:nowrap;"></span><span id="regionPing" aria-live="polite">Checking…</span></span><span class="speed-readout"><span class="dot" id="pingDot" data-state="ok" aria-hidden="true"></span><span id="countrySpeed" aria-live="polite">Checking…</span></span></span><button id="rgHubCreditBadge" type="button" aria-label="RG AI HUB credits"><span>💳</span><span class="rgHubNum" id="rgHubCreditCount">…</span><span>Credits</span></button></div></header>
 <main class="shell">
 <section class="card">
 <div class="hero-logo-wrap"><img class="hero-logo" src="https://i.supaimg.com/cc740f2b-876c-4dd7-bbf2-16d636413b82/85320e1a-9a75-4178-90bb-a7f01267a661.png" alt="RG GAMER BOY FF logo"></div>
@@ -370,20 +370,20 @@ $("deleteAccountBtn").addEventListener("click",()=>window.open("https://docs.goo
   </button>
 </div>
 <style id="rg-ai-hub-credit-style">
-#rgHubCreditBadge{position:fixed;top:12px;right:12px;z-index:100000;border:1px solid #7c5cff;background:linear-gradient(135deg,#17152a,#080b17);color:#fff;border-radius:999px;padding:8px 13px;font:800 13px system-ui;box-shadow:0 5px 20px #0008;cursor:pointer;display:flex;align-items:center;gap:7px}
+#rgHubCreditBadge{position:static;z-index:100000;margin-top:7px;align-self:flex-end;border:1px solid #7c5cff;background:linear-gradient(135deg,#17152a,#080b17);color:#fff;border-radius:999px;padding:8px 13px;font:800 13px system-ui;box-shadow:0 5px 20px #0008;cursor:pointer;display:flex;align-items:center;gap:7px}
 #rgHubCreditBadge .rgHubNum{font-size:15px;color:#a7f3d0;font-variant-numeric:tabular-nums}
 #rgHubCreditShade{position:fixed;inset:0;z-index:100001;background:#030712df;display:none;align-items:center;justify-content:center;padding:16px;font-family:system-ui;color:#eef2ff}
 #rgHubCreditShade.show{display:flex}#rgHubCreditBox{width:min(440px,100%);max-height:90dvh;overflow:auto;background:#0c1222;border:1px solid #39476a;border-radius:18px;padding:20px;box-shadow:0 20px 70px #000b}
 #rgHubCreditBox h2{margin:0 0 7px;font-size:21px}#rgHubCreditBox p{color:#aebbd3;font-size:13px;line-height:1.5}#rgHubCreditBox .rgHubPlans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
 #rgHubCreditBox button,#rgHubCreditBox input{font:inherit}#rgHubCreditBox .rgHubPlan{border:1px solid #3b4a6b;border-radius:13px;padding:13px;background:#121c32;color:#fff;text-align:left;cursor:pointer}
-#rgHubCreditBox .rgHubPlan strong{display:block;font-size:17px}#rgHubCreditBox .rgHubPlan span{display:block;color:#aebbd3;font-size:11px;margin-top:5px}
+#rgHubCreditBox .rgHubPlan strong{display:block;font-size:17px}#rgHubCreditBox .rgHubPlan span{display:block;color:#aebbd3;font-size:11px;margin-top:5px}#rgHubCreditBox .rgHubPlan:disabled{pointer-events:none}
 #rgHubCreditBox .rgHubAction{width:100%;border:0;border-radius:11px;padding:12px;background:linear-gradient(135deg,#7657ff,#4e36b9);color:#fff;font-weight:800;cursor:pointer;margin-top:9px}
 #rgHubCreditBox .rgHubSecondary{background:#202b42;border:1px solid #405071}#rgHubCreditBox input{width:100%;box-sizing:border-box;background:#070c17;color:#fff;border:1px solid #43516d;border-radius:10px;padding:12px;margin-top:8px;letter-spacing:1px}
 #rgHubCreditCode{font-weight:900;letter-spacing:2px;overflow-wrap:anywhere;color:#a7f3d0;background:#071b1b;padding:11px;border-radius:9px;margin:9px 0}
 #rgHubCreditClose{float:right;background:transparent;border:0;color:#cbd5e1;font-size:23px;cursor:pointer}#rgHubCreditStatus{min-height:20px;color:#fbbf24;font-size:12px;margin-top:8px}
 @media(max-width:360px){#rgHubCreditBox .rgHubPlans{grid-template-columns:1fr}}
+.rg-hub-status-stack{display:flex;flex-direction:column;align-items:flex-end;gap:0;min-width:0}.rg-hub-status-stack .connection-readouts{max-width:100%;justify-content:flex-end}@media(max-width:560px){.rg-hub-status-stack{width:100%;align-items:flex-end}.rg-hub-status-stack .connection-readouts{flex-wrap:wrap}}
 </style>
-<button id="rgHubCreditBadge" type="button" aria-label="RG AI HUB credits"><span>💳</span><span class="rgHubNum" id="rgHubCreditCount">…</span><span>Credits</span></button>
 <div id="rgHubCreditShade" role="dialog" aria-modal="true" aria-labelledby="rgHubCreditTitle"><div id="rgHubCreditBox"><button id="rgHubCreditClose" type="button" aria-label="Close">×</button><h2 id="rgHubCreditTitle">RG AI HUB — Free Plan</h2><p id="rgHubCreditIntro">पहली वेबसाइट पर एक प्लान चुनें। वही प्लान और क्रेडिट दोनों वेबसाइटों पर इस्तेमाल होंगे।</p>
 <div id="rgHubPlanChooser"><div class="rgHubPlans"><button class="rgHubPlan" data-plan="basic" type="button"><strong>Basic Free · 5</strong><span>5 क्रेडिट · 15 दिन में रीसेट · AI 24/7</span></button><button class="rgHubPlan" data-plan="standard" type="button"><strong>Standard Free · 10</strong><span>10 क्रेडिट · 30 दिन में रीसेट · सुबह 6 से रात 12 बजे</span></button></div><p>अगर आपने दूसरी वेबसाइट पर पहले ही प्लान चुना है, तो नीचे अपना Link Guest Account कोड डालें।</p><input id="rgHubLinkInput" maxlength="40" autocomplete="off" placeholder="Paste your guest link code"><button id="rgHubLinkBtn" class="rgHubAction rgHubSecondary" type="button">Link Existing Guest Account</button></div>
 <div id="rgHubLinkedInfo" hidden><p>इस Guest अकाउंट को दूसरी वेबसाइट से जोड़ने के लिए यह कोड इस्तेमाल करें:</p><div id="rgHubCreditCode"></div><button id="rgHubCopyCode" class="rgHubAction" type="button">Copy Link Code</button><p id="rgHubAccountSummary"></p><button id="rgHubCreditDone" class="rgHubAction rgHubSecondary" type="button">Done</button></div><div id="rgHubCreditStatus" aria-live="polite"></div></div></div>
@@ -405,7 +405,30 @@ const hide=()=>shade.classList.remove('show');
 function setLocked(locked,msg){const i=document.getElementById(window.rgAiHubInputId||'');const b=document.getElementById(window.rgAiHubSendId||'');if(i)i.disabled=locked;if(b)b.disabled=locked;if(msg)status.textContent=msg;}
 function allowedNow(plan){if(plan!=='standard')return true;const hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',hourCycle:'h23'}).format(new Date()));return hour>=6&&hour<24;}
 function updateUI(){if(!account)return;count.textContent=String(Math.max(0,Number(account.credits)||0));const no=Number(account.credits)<=0;const hours=!allowedNow(account.plan);setLocked(no||hours,no?'आपके क्रेडिट खत्म हो गए हैं। अगला रीसेट: '+new Date(account.resetAt).toLocaleString('en-IN') :hours?'Standard Free AI सुबह 6 बजे से रात 12 बजे तक उपलब्ध है।':'');}
-function openAccountDialog(){if(!linkKey||!account)return;show('linked');$('rgHubCreditTitle').textContent='Your RG AI HUB Guest Account';$('rgHubCreditIntro').textContent='आपका प्लान दोनों वेबसाइटों पर साझा है।';$('rgHubCreditCode').textContent=linkKey;$('rgHubAccountSummary').textContent=(account.plan==='standard'?'Standard Free · 10':'Basic Free · 5')+' | बचे क्रेडिट: '+account.credits;}
+function openAccountDialog(){
+ if(!account||!linkKey){show('choose');return;}
+ shade.classList.add('show');
+ $('rgHubPlanChooser').hidden=false;
+ $('rgHubLinkedInfo').hidden=false;
+ $('rgHubCreditTitle').textContent='Your RG AI HUB Plan';
+ $('rgHubCreditIntro').textContent='आपका प्लान पहले ही चुन लिया गया है। इसे दोनों वेबसाइटों पर इस्तेमाल करें। प्लान बदलने की सुविधा उपलब्ध नहीं है।';
+ document.querySelectorAll('.rgHubPlan').forEach(b=>{
+   b.disabled=true;
+   b.style.opacity=b.dataset.plan===account.plan?'1':'0.48';
+   b.style.borderColor=b.dataset.plan===account.plan?'#34d399':'#3b4a6b';
+   b.style.cursor='not-allowed';
+   const oldTag=b.querySelector('.rgHubSelectedTag');
+   if(oldTag)oldTag.remove();
+   if(b.dataset.plan===account.plan){const tag=document.createElement('span');tag.className='rgHubSelectedTag';tag.textContent='✓ आपका चुना हुआ प्लान';tag.style.cssText='display:block;color:#86efac;font-size:11px;font-weight:800;margin-top:7px';b.appendChild(tag);}
+ });
+ const linkP=$('#rgHubPlanChooser').querySelector('p');
+ if(linkP)linkP.hidden=true;
+ $('rgHubLinkInput').hidden=true;
+ $('rgHubLinkBtn').hidden=true;
+ $('rgHubCreditCode').textContent=linkKey;
+ $('rgHubAccountSummary').textContent=(account.plan==='standard'?'Standard Free · 10':'Basic Free · 5')+' | बचे क्रेडिट: '+account.credits;
+ $('rgHubCreditStatus').textContent='';
+}
 function randomKey(){const a=new Uint8Array(18);crypto.getRandomValues(a);return Array.from(a,x=>x.toString(16).padStart(2,'0')).join('');}
 async function attach(key){const lr=await get(ref(db,'rgAiHubLinks/'+key));if(!lr.exists())throw new Error('Link code गलत है या मौजूद नहीं है।');const link=lr.val();if(link.ownerUid!==user.uid&&link.linkedUid!==user.uid)throw new Error('यह कोड किसी दूसरे Guest अकाउंट से जुड़ा है।');linkKey=key;localStorage.setItem(LS,key);accountRef=ref(db,'rgAiHubAccounts/'+key);const ar=await get(accountRef);if(!ar.exists())throw new Error('इस Guest अकाउंट का क्रेडिट रिकॉर्ड नहीं मिला।');account=ar.val();await maybeReset();onValue(accountRef,s=>{if(s.exists()){account=s.val();updateUI();}});updateUI();hide();}
 async function maybeReset(){if(Date.now()<Number(account.resetAt))return;const q=quota(account.plan);await runTransaction(accountRef,current=>{if(!current)return current;if(Date.now()<Number(current.resetAt))return current;return {...current,credits:q,resetAt:Date.now()+period(current.plan)};});const s=await get(accountRef);if(s.exists())account=s.val();}
@@ -414,7 +437,7 @@ async function linkExisting(){const key=$('rgHubLinkInput').value.trim().toLower
 async function debit(){await ready;if(!accountRef||!account)throw new Error('पहले RG AI HUB Free Plan सेटअप करें।');if(!allowedNow(account.plan))throw new Error('Standard Free AI सुबह 6 बजे से रात 12 बजे तक उपलब्ध है।');await maybeReset();let failed=false;const tx=await runTransaction(accountRef,current=>{if(!current)return current;if(Number(current.credits)<=0){failed=true;return;}return {...current,credits:Number(current.credits)-1};});if(!tx.committed||failed)throw new Error('क्रेडिट खत्म हो गए हैं। रीसेट तक इंतजार करें।');account=tx.snapshot.val();updateUI();return true;}
 window.rgAiHubCredit={ready,debit,getBalance:()=>account?.credits??0,refreshUI:updateUI};
 window.rgAiHubReady=ready;
-window.addEventListener('DOMContentLoaded',async()=>{badge.addEventListener('click',openAccountDialog);$('rgHubCreditClose').addEventListener('click',()=>{if(account)hide();});$('rgHubCreditDone').addEventListener('click',hide);$('rgHubCreditCopyCode').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(linkKey);status.textContent='Link Code कॉपी हो गया।';}catch{status.textContent='कोड को दबाकर कॉपी करें।';}});document.querySelectorAll('.rgHubPlan').forEach(b=>b.addEventListener('click',()=>choosePlan(b.dataset.plan)));$('rgHubLinkBtn').addEventListener('click',linkExisting);shade.addEventListener('click',e=>{if(e.target===shade&&account)hide();});try{const cred=await signInAnonymously(auth);user=cred.user;const saved=localStorage.getItem(LS);if(saved){await attach(saved);}else{show('choose');}readyResolve();}catch(e){status.textContent='Firebase Guest Login: '+(e.message||e);count.textContent='!';readyResolve();}});
+window.addEventListener('DOMContentLoaded',async()=>{badge.addEventListener('click',openAccountDialog);$('rgHubCreditClose').addEventListener('click',()=>{if(account)hide();});$('rgHubCreditDone').addEventListener('click',hide);$('rgHubCopyCode').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(linkKey);status.textContent='Link Code कॉपी हो गया।';}catch{status.textContent='कोड को दबाकर कॉपी करें।';}});document.querySelectorAll('.rgHubPlan').forEach(b=>b.addEventListener('click',()=>choosePlan(b.dataset.plan)));$('rgHubLinkBtn').addEventListener('click',linkExisting);shade.addEventListener('click',e=>{if(e.target===shade&&account)hide();});try{const cred=await signInAnonymously(auth);user=cred.user;const saved=localStorage.getItem(LS);if(saved){await attach(saved);}else{show('choose');}readyResolve();}catch(e){status.textContent='Firebase Guest Login: '+(e.message||e);count.textContent='!';readyResolve();}});
 </script>
 <script id="rg-ai-chat-widget-script">
 (()=>{

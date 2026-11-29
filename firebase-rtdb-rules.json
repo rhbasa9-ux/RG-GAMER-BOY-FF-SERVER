@@ -1,0 +1,20 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rgAiHubLinks": {
+      "$key": {
+        ".read": "auth != null",
+        ".write": "auth != null && ((!data.exists() && newData.child('ownerUid').val() === auth.uid && newData.child('linkedUid').val() === '') || (data.exists() && data.child('ownerUid').val() === newData.child('ownerUid').val() && data.child('linkedUid').val() === '' && newData.child('linkedUid').val() === auth.uid))",
+        ".validate": "newData.hasChildren(['ownerUid','linkedUid']) && newData.child('ownerUid').isString() && (newData.child('linkedUid').val() === '' || newData.child('linkedUid').isString())"
+      }
+    },
+    "rgAiHubAccounts": {
+      "$key": {
+        ".read": "auth != null && (auth.uid === root.child('rgAiHubLinks').child($key).child('ownerUid').val() || auth.uid === root.child('rgAiHubLinks').child($key).child('linkedUid').val())",
+        ".write": "auth != null && (auth.uid === root.child('rgAiHubLinks').child($key).child('ownerUid').val() || auth.uid === root.child('rgAiHubLinks').child($key).child('linkedUid').val())",
+        ".validate": "newData.hasChildren(['ownerUid','plan','credits','resetAt']) && newData.child('ownerUid').isString() && (newData.child('plan').val() === 'basic' || newData.child('plan').val() === 'standard') && newData.child('credits').isNumber() && newData.child('credits').val() >= 0 && newData.child('credits').val() <= (newData.child('plan').val() === 'standard' ? 10 : 5) && newData.child('resetAt').isNumber() && (!data.exists() || (newData.child('ownerUid').val() === data.child('ownerUid').val() && newData.child('plan').val() === data.child('plan').val() && (newData.child('credits').val() === data.child('credits').val() - 1 || (newData.child('credits').val() === (newData.child('plan').val() === 'standard' ? 10 : 5) && newData.child('resetAt').val() > data.child('resetAt').val()))))"
+      }
+    }
+  }
+}

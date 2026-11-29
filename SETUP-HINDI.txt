@@ -1,0 +1,17 @@
+RG AI HUB — साझा Guest Credit System
+
+दोनों वेबसाइटों में RG AI HUB का अलग named Firebase app जोड़ा गया है। पुराने दोनों Firebase projects और उनकी मौजूदा auth/database settings नहीं बदली गई हैं।
+
+जरूरी एक बार का सेटअप:
+1) Firebase Console में rg-ai-hub प्रोजेक्ट खोलें। Authentication > Sign-in method में Anonymous को Enable करें।
+2) Realtime Database > Rules में firebase-rtdb-rules.json का पूरा JSON पेस्ट करके Publish करें।
+3) दोनों अपडेटेड HTML को उनकी अपनी मौजूदा hosting पर replace करें।
+4) पहली वेबसाइट खोलें, Basic या Standard चुनें। दिखने वाला 36-character Link Code कॉपी करें।
+5) दूसरी वेबसाइट खोलें, उसी पैनल में Link Existing Guest Account पर वह code डालें। इसके बाद दोनों वेबसाइटों पर एक ही साझा balance दिखेगा।
+
+ध्यान दें:
+- पहली वेबसाइट पर प्लान चुनना केवल एक बार; दूसरी वेबसाइट को जोड़ने के लिए Link Code एक बार डालना जरूरी है।
+- Basic: 5 credits / 15 days / 24x7. Standard: 10 credits / 30 days / 06:00–24:00 India time.
+- हर AI request शुरू करने से पहले 1 credit reserve/deduct होता है, ताकि शून्य balance पर Worker request न जाए। Worker/network failure पर credit वापस नहीं किया जाता।
+- यह Free-plan client-side implementation है। Firebase Rules दूसरे users के records को अलग रखती हैं और normal clients को plan बदलने/credits बढ़ाने से रोकने की कोशिश करती हैं; बिना trusted server के reset timing या client-side UI को पूरी तरह tamper-proof नहीं बनाया जा सकता। कोई paid service/Cloud Functions शामिल नहीं है।
+- RG AI HUB का database path केवल rgAiHubLinks और rgAiHubAccounts है। पुराने website Firebase projects untouched हैं।
